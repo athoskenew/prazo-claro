@@ -652,3 +652,62 @@ footer {
   background: var(--ct-neutral-bg, #F1F5F9);
 }
 .hidden { display: none !important; }
+
+/* Kit Claro — módulo discreto de navegação cruzada no rodapé */
+.kc-more {
+  max-width: 960px;
+  margin: 0 auto 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--ct-border, #E2E8F0);
+  border-radius: 12px;
+  background: var(--ct-surface-2, #F8FAFC);
+  text-align: left;
+}
+.kc-more__title {
+  margin: 0 0 2px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ct-fg, #0F172A);
+}
+.kc-more__lead {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  color: var(--ct-fg-muted, #475569);
+}
+.kc-more__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.kc-more__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ct-border, #E2E8F0);
+  background: var(--ct-surface, #FFFFFF);
+  color: var(--ct-accent-ink, #1C3A63);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.kc-more__links a:hover {
+  border-color: var(--ct-accent, #34609C);
+  background: var(--ct-accent-soft, #EAF1F8);
+}
+.kc-more__links a.kc-more__all {
+  background: transparent;
+  border-color: var(--ct-accent-border, #C5D6E8);
+  color: var(--ct-accent, #34609C);
+}
+.kc-footer-wrap {
+  max-width: 960px;
+  margin: 24px auto 32px;
+  padding: 0 16px;
+}
+@media print {
+  .kc-more, .kc-footer-wrap { display: none !important; }
+}
