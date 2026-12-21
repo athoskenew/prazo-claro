@@ -209,6 +209,29 @@ summary:focus-visible {
   color: var(--ct-fg-muted, #475569);
 }
 
+/* Atalhos rápidos P2 (+5, +10, +15, +30) */
+.preset-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 4px;
+}
+.preset-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1px solid var(--ct-border-strong, #CBD5E1);
+  background: var(--ct-surface-2, #F8FAFC);
+  color: var(--ct-fg, #0F172A);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.preset-btn:hover { background: var(--ct-neutral-bg, #F1F5F9); }
+
 /* Toggle Dias úteis / Dias corridos */
 .segmented {
   display: grid;
@@ -456,7 +479,7 @@ summary:focus-visible {
   gap: 12px;
 }
 @media (min-width: 720px) {
-  .guides-grid { grid-template-columns: repeat(3, 1fr); }
+  .guides-grid { grid-template-columns: repeat(2, 1fr); }
 }
 .guide-card {
   display: flex;

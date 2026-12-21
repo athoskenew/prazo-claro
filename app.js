@@ -272,6 +272,13 @@
   smInicio.addEventListener('input', calcSomar);
   smDias.addEventListener('input', calcSomar);
 
+  Array.prototype.forEach.call(document.querySelectorAll('.preset-btn[data-days]'), function (btn) {
+    btn.addEventListener('click', function () {
+      smDias.value = btn.getAttribute('data-days');
+      calcSomar();
+    });
+  });
+
   document.getElementById('sm-restore').addEventListener('click', function () {
     smInicio.value = DEMO_SM.inicio;
     smDias.value = DEMO_SM.dias;
