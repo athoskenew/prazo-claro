@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como contar dias úteis entre duas datas (com exemplos) — Prazo Claro</title>
+  <meta name="description" content="Aprenda a contar dias úteis entre duas datas, saiba se o início entra na conta e veja exemplos com fins de semana e feriados informados.">
+  <link rel="canonical" href="https://prazo.191-252-92-53.sslip.io/como-contar-dias-uteis-entre-duas-datas/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Como contar dias úteis entre duas datas (com exemplos) — Prazo Claro">
+  <meta property="og:description" content="Aprenda a contar dias úteis entre duas datas, saiba se o início entra na conta e veja exemplos com fins de semana e feriados informados.">
+  <meta property="og:url" content="https://prazo.191-252-92-53.sslip.io/como-contar-dias-uteis-entre-duas-datas/">
+  <script>
+    (function () {
+      try {
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-ct-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/cetrel/tokens.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Como contar dias úteis entre duas datas",
+        "description": "Aprenda a contar dias úteis entre duas datas, saiba se o início entra na conta e veja exemplos com fins de semana e feriados informados.",
+        "inLanguage": "pt-BR",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "mainEntityOfPage": "https://prazo.191-252-92-53.sslip.io/como-contar-dias-uteis-entre-duas-datas/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "A data inicial entra na contagem de dias úteis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Na convenção usada aqui, não. A contagem começa no dia seguinte à data inicial e inclui a data final. Outras ferramentas, contratos ou normas podem adotar regras diferentes, então confira qual regra se aplica ao seu objetivo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Sábado conta como dia útil?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nesta calculadora, não: dias úteis são segunda a sexta, com sábados e domingos excluídos. Uma organização pode ter expediente aos sábados, mas isso não altera a regra fixa desta ferramenta."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A calculadora desconta automaticamente feriados da minha cidade?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não. Ela não consulta calendários nacionais, estaduais ou municipais. Você pode adicionar manualmente datas que queira excluir; para um prazo oficial, confirme o calendário e as regras do órgão ou contrato responsável."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="/">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span>Prazo Claro</span>
+      </a>
+      <div class="topbar__actions">
+        <a class="btn-primary" href="/#contar">Abrir calculadora</a>
+        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <span class="eyebrow">Guia de contagem de datas</span>
+    <h1>Como contar dias úteis entre duas datas</h1>
+
+    <section class="lead-card">
+      <p>Para contar dias úteis entre duas datas, primeiro defina a regra de inclusão. Neste guia, o intervalo exclui a data inicial e inclui a final: <code>(início, fim]</code>. Depois, conte de segunda a sexta e deixe sábados, domingos e eventuais datas extras informadas fora do total de dias úteis. Essa convenção é útil para uma contagem simples, mas não define como um prazo legal ou contratual deve ser contado.</p>
+      <p>Por exemplo, de segunda-feira, 1º de março de 2027, até segunda-feira, 15 de março de 2027, há <strong>14 dias corridos</strong> de diferença e <strong>10 dias úteis</strong>. A terça-feira, 2 de março, é o primeiro dia contado; a segunda-feira, 15 de março, é incluída. O dia 1º de março não entra.</p>
+    </section>
+
+    <h2>Fórmula e regra da contagem</h2>
+    <div class="formula-box">Dias corridos = data final − data inicial<br>Dias úteis = datas de segunda a sexta em (data inicial, data final] − datas extras informadas</div>
+    <p>Para evitar erros de fuso horário, compare datas do calendário, não horários. Se a data final for igual à inicial, o intervalo tem zero dias. Se for anterior, inverta as datas ou use a operação adequada; não apresente um total positivo sem explicar a direção.</p>
+
+    <h2>Exemplos auditáveis</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Data inicial (excluída)</th>
+            <th>Data final (incluída)</th>
+            <th>Dias corridos</th>
+            <th>Dias úteis</th>
+            <th>Conferência</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Seg. 01/03/2027</td>
+            <td>Seg. 15/03/2027</td>
+            <td>14</td>
+            <td>10</td>
+            <td>4 dias úteis de 02 a 05/03 + 5 de 08 a 12/03 + 1 em 15/03.</td>
+          </tr>
+          <tr>
+            <td>Sex. 05/03/2027</td>
+            <td>Seg. 08/03/2027</td>
+            <td>3</td>
+            <td>1</td>
+            <td>Sábado e domingo não contam; segunda-feira entra.</td>
+          </tr>
+          <tr>
+            <td>Sáb. 06/03/2027</td>
+            <td>Seg. 08/03/2027</td>
+            <td>2</td>
+            <td>1</td>
+            <td>Domingo fica fora; segunda-feira é o único dia útil contado.</td>
+          </tr>
+          <tr>
+            <td>Ter. 02/03/2027</td>
+            <td>Sex. 05/03/2027</td>
+            <td>3</td>
+            <td>2*</td>
+            <td>*Excluindo manualmente 03/03 como uma data extra: contam 04 e 05/03.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="field-hint">“Data extra” significa uma data que a própria pessoa decidiu excluir; a tabela não afirma que 3 de março seja feriado. Sem uma data extra, o último exemplo teria 3 dias úteis.</p>
+
+    <h2>Perguntas frequentes</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3>1. A data inicial entra na contagem de dias úteis?</h3>
+        <p>Na convenção usada aqui, não. A contagem começa no dia seguinte à data inicial e inclui a data final. Outras ferramentas, contratos ou normas podem adotar regras diferentes, então confira qual regra se aplica ao seu objetivo.</p>
+      </article>
+      <article class="faq-item">
+        <h3>2. Sábado conta como dia útil?</h3>
+        <p>Nesta calculadora, não: dias úteis são segunda a sexta, com sábados e domingos excluídos. Uma organização pode ter expediente aos sábados, mas isso não altera a regra fixa desta ferramenta.</p>
+      </article>
+      <article class="faq-item">
+        <h3>3. A calculadora desconta automaticamente feriados da minha cidade?</h3>
+        <p>Não. Ela não consulta calendários nacionais, estaduais ou municipais. Você pode adicionar manualmente datas que queira excluir; para um prazo oficial, confirme o calendário e as regras do órgão ou contrato responsável.</p>
+      </article>
+    </div>
+
+    <section class="cta-box">
+      <h2>Contar dias entre duas datas</h2>
+      <p>O exemplo da ferramenta é editável e roda no navegador; as datas digitadas não fazem parte do link.</p>
+      <a class="btn-primary" href="/#contar">Abrir o modo Contar intervalo</a>
+      <div class="related-links">
+        <a class="btn-secondary" href="/como-somar-dias-uteis-a-uma-data/">Como somar dias úteis a uma data →</a>
+        <a class="btn-secondary" href="/dias-uteis-ou-dias-corridos-qual-a-diferenca/">Dias úteis ou dias corridos →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer__inner">
+      <span>Prazo Claro — Contagem 100% no navegador</span>
+      <nav class="footer__links" aria-label="Navegação">
+        <a href="/">Calculadora</a>
+        <a href="/como-somar-dias-uteis-a-uma-data/">Somar dias úteis</a>
+        <a href="/dias-uteis-ou-dias-corridos-qual-a-diferenca/">Úteis vs. corridos</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

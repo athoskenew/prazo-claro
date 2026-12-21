@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prazo Claro — Calculadora de Dias Úteis e Datas</title>
+  <meta name="description" content="Some dias úteis ou corridos e conte o intervalo entre duas datas com regra visível, sem cadastro e sem enviar as datas digitadas.">
+  <link rel="canonical" href="https://prazo.191-252-92-53.sslip.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Prazo Claro — Calculadora de Dias Úteis e Datas">
+  <meta property="og:description" content="Some dias úteis ou corridos e conte o intervalo entre duas datas com regra visível, direto no navegador.">
+  <meta property="og:url" content="https://prazo.191-252-92-53.sslip.io/">
+  <script>
+    (function () {
+      try {
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-ct-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/cetrel/tokens.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Prazo Claro",
+    "url": "https://prazo.191-252-92-53.sslip.io/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "pt-BR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+    "description": "Calculadora estática de dias úteis e corridos para somar/subtrair dias de uma data e contar intervalos entre duas datas."
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="/">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span>Prazo Claro</span>
+      </a>
+      <div class="topbar__actions">
+        <a class="nav-link" href="#guias">Guias</a>
+        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-compact">
+      <h1>Prazo Claro</h1>
+      <p>Some dias úteis ou corridos e conte intervalos entre datas no navegador.</p>
+    </div>
+
+    <div class="mode-tabs" role="tablist" aria-label="Modos de cálculo">
+      <button id="tab-somar" class="mode-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-somar">Somar dias</button>
+      <button id="tab-contar" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-contar">Contar intervalo</button>
+    </div>
+
+    <!-- MODO A: Somar ou subtrair dias -->
+    <section id="panel-somar" role="tabpanel" aria-labelledby="tab-somar" class="calc-grid">
+      <div class="card">
+        <div class="field-grid">
+          <div class="field">
+            <label for="sm-inicio">Data inicial (excluída da contagem)</label>
+            <input id="sm-inicio" type="date" min="1900-01-01" max="2100-12-31" value="2027-03-01" aria-describedby="err-sm-inicio">
+            <span id="err-sm-inicio" class="field-err" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="sm-dias">Quantidade de dias (negativo retrocede)</label>
+            <input id="sm-dias" type="number" inputmode="numeric" min="-36500" max="36500" step="1" value="10" aria-describedby="err-sm-dias">
+            <span id="err-sm-dias" class="field-err" role="alert"></span>
+          </div>
+          <div class="field">
+            <span class="field-legend" id="sm-tipo-label">Tipo de contagem</span>
+            <div class="segmented" role="group" aria-labelledby="sm-tipo-label">
+              <button id="btn-uteis" class="seg-btn" type="button" aria-pressed="true">Dias úteis</button>
+              <button id="btn-corridos" class="seg-btn" type="button" aria-pressed="false">Dias corridos</button>
+            </div>
+          </div>
+        </div>
+
+        <details id="excl-details-sm" class="excl-box">
+          <summary class="excl-box__summary">Datas extras a excluir (<span id="excl-count-sm">0</span>)</summary>
+          <div class="excl-box__body">
+            <span class="field-hint">Opcional (até 50 datas). Usadas apenas na contagem de dias úteis; não há feriados automáticos.</span>
+            <div class="excl-add-row">
+              <input id="excl-input-sm" type="date" min="1900-01-01" max="2100-12-31" aria-label="Adicionar data extra a excluir">
+              <button id="excl-add-sm" class="btn-secondary" type="button">Adicionar data</button>
+            </div>
+            <span id="err-excl-sm" class="field-err" role="alert"></span>
+            <ul id="excl-list-sm" class="excl-list"></ul>
+          </div>
+        </details>
+
+        <div class="form-actions">
+          <button id="sm-restore" class="btn-secondary" type="button">Restaurar exemplo</button>
+          <button id="sm-clear" class="btn-secondary" type="button">Limpar</button>
+        </div>
+      </div>
+
+      <div class="card" aria-live="polite">
+        <span id="sm-badge" class="result-badge">Exemplo ilustrativo — altere os campos</span>
+        <div class="result-primary-label">Data calculada</div>
+        <div id="sm-data" class="result-primary-value">15/03/2027</div>
+        <div id="sm-weekday" class="result-subvalue">segunda-feira</div>
+        <p id="sm-summary" class="result-summary">Avançando 10 dias úteis; início excluído; fins de semana e 0 datas extras ignorados.</p>
+
+        <div class="hypotheses">
+          <strong>Regras desta contagem:</strong>
+          <ul>
+            <li>A data inicial é o marco de partida e <strong>não entra</strong> na contagem.</li>
+            <li>Dias úteis consideram segunda a sexta-feira, menos as datas extras informadas por você.</li>
+            <li>Sem calendário automático de feriados nacionais, estaduais ou municipais.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODO B: Contar intervalo entre datas -->
+    <section id="panel-contar" role="tabpanel" aria-labelledby="tab-contar" class="calc-grid hidden">
+      <div class="card">
+        <div class="field-grid">
+          <div class="field">
+            <label for="ct-inicio">Data inicial (excluída)</label>
+            <input id="ct-inicio" type="date" min="1900-01-01" max="2100-12-31" value="2027-03-01" aria-describedby="err-ct-inicio">
+            <span id="err-ct-inicio" class="field-err" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="ct-fim">Data final (incluída)</label>
+            <input id="ct-fim" type="date" min="1900-01-01" max="2100-12-31" value="2027-03-15" aria-describedby="err-ct-fim">
+            <span id="err-ct-fim" class="field-err" role="alert"></span>
+          </div>
+        </div>
+
+        <details id="excl-details-ct" class="excl-box">
+          <summary class="excl-box__summary">Datas extras a excluir (<span id="excl-count-ct">0</span>)</summary>
+          <div class="excl-box__body">
+            <span class="field-hint">Opcional (até 50 datas). Exclui apenas do subtotal de dias úteis, nunca dos dias corridos.</span>
+            <div class="excl-add-row">
+              <input id="excl-input-ct" type="date" min="1900-01-01" max="2100-12-31" aria-label="Adicionar data extra a excluir no intervalo">
+              <button id="excl-add-ct" class="btn-secondary" type="button">Adicionar data</button>
+            </div>
+            <span id="err-excl-ct" class="field-err" role="alert"></span>
+            <ul id="excl-list-ct" class="excl-list"></ul>
+          </div>
+        </details>
+
+        <div class="form-actions">
+          <button id="ct-restore" class="btn-secondary" type="button">Restaurar exemplo</button>
+          <button id="ct-clear" class="btn-secondary" type="button">Limpar</button>
+        </div>
+      </div>
+
+      <div class="card" aria-live="polite">
+        <span id="ct-badge" class="result-badge">Exemplo ilustrativo — altere os campos</span>
+        <div class="result-primary-label">Intervalo (início excluído, fim incluído)</div>
+        <div class="kpi-row" style="margin-top:8px;">
+          <div class="kpi-box">
+            <div class="kpi-box__label">Dias úteis</div>
+            <div id="ct-uteis" class="kpi-box__val">10</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box__label">Dias corridos</div>
+            <div id="ct-corridos" class="kpi-box__val">14</div>
+          </div>
+        </div>
+        <p id="ct-summary" class="result-summary">De segunda-feira, 01/03/2027 (excluída) até segunda-feira, 15/03/2027 (incluída), com 0 datas extras excluídas dos dias úteis.</p>
+
+        <div class="hypotheses">
+          <strong>Convenção do intervalo (início, fim]:</strong>
+          <ul>
+            <li>Exclui a data inicial e inclui a data final; datas iguais resultam em 0 dias.</li>
+            <li>Dias úteis contam segunda a sexta-feira menos suas datas extras informadas.</li>
+            <li>Limite de 36.500 dias por intervalo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer-box">
+      <strong>Aviso:</strong> Esta ferramenta faz contagem aritmética de calendário e <strong>não determina vencimento legal</strong> (prazos judiciais, administrativos, trabalhistas, fiscais, bancários ou contratuais podem ter regras próprias). <strong>Privacidade:</strong> as datas informadas são calculadas nesta página e não são salvas no aparelho nem enviadas pelo aplicativo; atualizar ou fechar a aba limpa tudo.
+    </div>
+
+    <section id="guias" aria-labelledby="guias-titulo">
+      <h2 id="guias-titulo" class="section-title">Guias práticos de contagem</h2>
+      <div class="guides-grid">
+        <a class="guide-card" href="/como-contar-dias-uteis-entre-duas-datas/">
+          <strong>Como contar dias úteis entre duas datas</strong>
+          <span>Entenda a convenção (início, fim] e veja exemplos com fins de semana e exclusões.</span>
+        </a>
+        <a class="guide-card" href="/como-somar-dias-uteis-a-uma-data/">
+          <strong>Como somar dias úteis a uma data</strong>
+          <span>Passo a passo para avançar ou retroceder dias úteis pulando fins de semana.</span>
+        </a>
+        <a class="guide-card" href="/dias-uteis-ou-dias-corridos-qual-a-diferenca/">
+          <strong>Dias úteis ou dias corridos: qual é a diferença?</strong>
+          <span>Compare datas em exemplos práticos e saiba quando conferir regras oficiais.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer__inner">
+      <span>Prazo Claro — Contagem 100% no navegador</span>
+      <nav class="footer__links" aria-label="Outros utilitários">
+        <a href="https://juros.191-252-92-53.sslip.io/">Juro Claro</a>
+        <a href="https://porcento.191-252-92-53.sslip.io/">Porcento</a>
+        <a href="https://recibo.191-252-92-53.sslip.io/">Recibo Claro</a>
+        <a href="https://energia.191-252-92-53.sslip.io/">Energia</a>
+        <a href="https://curriculo.191-252-92-53.sslip.io/">Currículo ATS</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
