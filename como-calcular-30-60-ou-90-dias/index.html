@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-kit="prazo">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Como calcular 30, 60 ou 90 dias corridos ou úteis — Prazo Claro</title>
   <meta name="description" content="Compare a data após 30, 60 ou 90 dias corridos e úteis. Veja a regra de início excluído, exemplos auditáveis e como tratar feriados manualmente.">
-  <link rel="canonical" href="https://prazo.191-252-92-53.sslip.io/como-calcular-30-60-ou-90-dias/">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Como calcular 30, 60 ou 90 dias corridos ou úteis — Prazo Claro">
   <meta property="og:description" content="Compare a data após 30, 60 ou 90 dias corridos e úteis. Veja a regra de início excluído, exemplos auditáveis e como tratar feriados manualmente.">
   <meta property="og:url" content="https://prazo.191-252-92-53.sslip.io/como-calcular-30-60-ou-90-dias/">
-  <script>
-    (function () {
-      try {
-        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-ct-theme', dark ? 'dark' : 'light');
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="/cetrel/tokens.css">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://prazo.191-252-92-53.sslip.io/como-calcular-30-60-ou-90-dias/">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D30">
+  <meta name="generator" content="Kit Claro 2.0.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){var d=document.documentElement,m;try{m=localStorage.getItem('ct-theme')||localStorage.getItem('porcento-theme')||localStorage.getItem('recibo-theme')}catch(e){}if(m!=='light'&&m!=='dark'){m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.ctThemeMode='auto'}else d.dataset.ctThemeMode=m;d.dataset.ctTheme=m})()</script>
+  <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
+  <link rel="stylesheet" href="/kit.css?v=2.0.0">
+  <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
+  <script src="/kit.js?v=2.0.0" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,128 +68,95 @@
   </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar__inner">
-      <a class="brand" href="/">
-        <span class="brand__dot" aria-hidden="true"></span>
-        <span>Prazo Claro</span>
-      </a>
-      <div class="topbar__actions">
-        <a class="btn-primary" href="/#somar">Abrir calculadora</a>
-        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">◐</button>
-      </div>
-    </div>
-  </header>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top no-print"><div class="wrap">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v14H4zM8 3v4M16 3v4M8.500 13.500l2.500 2.500 4.500-4.500"/></svg></span><span>Prazo Claro</span></a>
+  <nav aria-label="Principal"><a href="/">Calculadora</a><ct-theme-toggle></ct-theme-toggle></nav>
+</div></header>
+<main id="conteudo" class="wrap">
+<nav class="crumb" aria-label="Caminho"><a href="/">Prazo Claro</a><span aria-hidden="true">/</span><a href="/#guias">Guias</a></nav>
+<div class="read"><article class="art">
+<h1>Como calcular 30, 60 ou 90 dias corridos ou úteis</h1>
+<section class="lead">
+<p>Para calcular 30, 60 ou 90 dias a partir de uma data, primeiro escolha se a contagem é em <strong>dias corridos</strong> ou <strong>dias úteis</strong>. Dias corridos incluem todas as datas do calendário, inclusive fins de semana. Dias úteis, nesta calculadora, contam de segunda a sexta-feira e pulam sábados, domingos e as datas extras que você decidir excluir. A data inicial é o marco de partida e não entra na soma.</p>
+<p>Por exemplo, começando na segunda-feira, 4 de janeiro de 2027, somar 30 dias corridos chega a <strong>3 de fevereiro</strong>. Somar 30 dias úteis, sem datas extras, chega a <strong>15 de fevereiro</strong>: o intervalo de calendário é maior porque os fins de semana não são contados. A calculadora não identifica feriados automaticamente; se uma data precisar ser excluída, confira o calendário relevante e adicione-a manualmente.</p>
+</section>
+<h2 id="regra-para-fazer-a-conta">Regra para fazer a conta</h2>
+<ol>
+<li>Anote a data inicial e confirme qual tipo de dia a instrução pede.</li>
+<li>Não conte a data inicial. O primeiro dia considerado é o seguinte.</li>
+<li>Para dias corridos, avance uma data do calendário por dia, sem pular fins de semana.</li>
+<li>Para dias úteis, avance dia a dia e conte somente segunda, terça, quarta, quinta e sexta. Pule sábados e domingos.</li>
+<li>Se houver datas extras a excluir, pule também as que você adicionou à lista. A ferramenta não consulta feriados de nenhuma cidade ou esfera de governo.</li>
+<li>Pare quando atingir a quantidade desejada. Confira o dia da semana e a data final.</li>
+</ol>
+<p>Na calculadora, o modo <strong>Somar dias</strong> aceita uma quantidade inteira positiva para avançar ou negativa para retroceder; o controle <strong>Dias úteis / Dias corridos</strong> seleciona a regra. Para um intervalo entre duas datas, veja também o guia <a href="/como-contar-dias-uteis-entre-duas-datas/">como contar dias úteis entre duas datas</a>.</p>
+<h2 id="exemplos-auditaveis-a-partir-de-04-01-2027">Exemplos auditáveis a partir de 04/01/2027</h2>
+<p>A data inicial dos três exemplos é segunda-feira, <strong>04/01/2027</strong>, e fica fora da contagem. Não há datas extras excluídas. Em dias úteis, contam-se apenas segunda a sexta.</p>
+<div aria-label="Tabela" class="tw" role="region" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Quantidade</th>
+<th>Resultado em dias corridos</th>
+<th>Resultado em dias úteis</th>
+<th>Conferência dos dias úteis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>30</strong></td>
+<td>Quarta-feira, 03/02/2027</td>
+<td>Segunda-feira, 15/02/2027</td>
+<td>05–29/01: 19 dias úteis; 01–12/02: 10; 15/02: 1. Total: 30. O intervalo até o resultado útil tem 42 dias corridos.</td>
+</tr>
+<tr>
+<td><strong>60</strong></td>
+<td>Sexta-feira, 05/03/2027</td>
+<td>Segunda-feira, 29/03/2027</td>
+<td>05–29/01: 19; 01–26/02: 20; 01–26/03: 20; 29/03: 1. Total: 60. O intervalo até o resultado útil tem 84 dias corridos.</td>
+</tr>
+<tr>
+<td><strong>90</strong></td>
+<td>Domingo, 04/04/2027</td>
+<td>Segunda-feira, 10/05/2027</td>
+<td>05–29/01: 19; fevereiro: 20; março: 23; abril: 22; 03–10/05: 6. Total: 90. O intervalo até o resultado útil tem 126 dias corridos.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="small">A conferência útil usa faixas de datas inclusivas; por exemplo, de 05 a 29/01 contam-se apenas as segundas a sextas dentro desse período. Se você adicionar manualmente <strong>08/02/2027</strong> como data a excluir no exemplo de 30 dias úteis, essa segunda-feira deixa de contar e a data final passa de 15/02 para terça-feira, <strong>16/02/2027</strong> (exclusão hipotética, não afirmação de feriado). Para mais exemplos da operação de soma, consulte <a href="/como-somar-dias-uteis-a-uma-data/">como somar dias úteis a uma data</a>.</p>
+<h2 id="como-escolher-entre-corridos-e-uteis">Como escolher entre corridos e úteis</h2>
+<p>Use a regra indicada pela tarefa, pelo documento ou pelo calendário que você está seguindo. Para planejamento pessoal, escolha uma convenção e deixe-a explícita ao compartilhar a data. Uma mesma quantidade, como 30, produz datas finais distintas porque dias corridos incluem sábados e domingos e dias úteis não.</p>
+<p>Confira também <a href="/dias-uteis-ou-dias-corridos-qual-a-diferenca/">a diferença entre dias úteis e dias corridos</a>. Um feriado não deixa de ser dia corrido; para a contagem de dias úteis desta ferramenta, ele só é pulado se for incluído manualmente entre as exclusões. Confirme a data e a regra aplicável em fonte oficial quando isso for relevante.</p>
+<p>Esta comparação não determina vencimentos judiciais, administrativos, trabalhistas, fiscais, bancários ou contratuais. Essas contagens podem ter regras próprias de início e encerramento, feriados, expediente ou suspensão. Consulte a norma, o órgão ou o contrato responsável.</p>
+<h2 id="perguntas-frequentes">Perguntas frequentes</h2>
 
-  <main class="article-wrap">
-    <span class="eyebrow">Guia de contagem de datas</span>
-    <h1>Como calcular 30, 60 ou 90 dias corridos ou úteis</h1>
 
-    <section class="lead-card">
-      <p>Para calcular 30, 60 ou 90 dias a partir de uma data, primeiro escolha se a contagem é em <strong>dias corridos</strong> ou <strong>dias úteis</strong>. Dias corridos incluem todas as datas do calendário, inclusive fins de semana. Dias úteis, nesta calculadora, contam de segunda a sexta-feira e pulam sábados, domingos e as datas extras que você decidir excluir. A data inicial é o marco de partida e não entra na soma.</p>
-      <p>Por exemplo, começando na segunda-feira, 4 de janeiro de 2027, somar 30 dias corridos chega a <strong>3 de fevereiro</strong>. Somar 30 dias úteis, sem datas extras, chega a <strong>15 de fevereiro</strong>: o intervalo de calendário é maior porque os fins de semana não são contados. A calculadora não identifica feriados automaticamente; se uma data precisar ser excluída, confira o calendário relevante e adicione-a manualmente.</p>
-    </section>
+<h3>A data inicial entra na contagem dos 30, 60 ou 90 dias?</h3>
+<p>Não nesta calculadora. A data inicial é o ponto de partida, e a contagem começa no dia seguinte. Essa regra vale tanto para dias corridos quanto para dias úteis; documentos ou normas podem definir outra convenção, então confira qual se aplica ao seu caso.</p>
 
-    <h2>Regra para fazer a conta</h2>
-    <ol>
-      <li>Anote a data inicial e confirme qual tipo de dia a instrução pede.</li>
-      <li>Não conte a data inicial. O primeiro dia considerado é o seguinte.</li>
-      <li>Para dias corridos, avance uma data do calendário por dia, sem pular fins de semana.</li>
-      <li>Para dias úteis, avance dia a dia e conte somente segunda, terça, quarta, quinta e sexta. Pule sábados e domingos.</li>
-      <li>Se houver datas extras a excluir, pule também as que você adicionou à lista. A ferramenta não consulta feriados de nenhuma cidade ou esfera de governo.</li>
-      <li>Pare quando atingir a quantidade desejada. Confira o dia da semana e a data final.</li>
-    </ol>
-    <p>Na calculadora, o modo <strong>Somar dias</strong> aceita uma quantidade inteira positiva para avançar ou negativa para retroceder; o controle <strong>Dias úteis / Dias corridos</strong> seleciona a regra. Para um intervalo entre duas datas, veja também o guia <a href="/como-contar-dias-uteis-entre-duas-datas/">como contar dias úteis entre duas datas</a>.</p>
 
-    <h2>Exemplos auditáveis a partir de 04/01/2027</h2>
-    <p>A data inicial dos três exemplos é segunda-feira, <strong>04/01/2027</strong>, e fica fora da contagem. Não há datas extras excluídas. Em dias úteis, contam-se apenas segunda a sexta.</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Quantidade</th>
-            <th>Resultado em dias corridos</th>
-            <th>Resultado em dias úteis</th>
-            <th>Conferência dos dias úteis</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>30</strong></td>
-            <td>Quarta-feira, 03/02/2027</td>
-            <td>Segunda-feira, 15/02/2027</td>
-            <td>05–29/01: 19 dias úteis; 01–12/02: 10; 15/02: 1. Total: 30. O intervalo até o resultado útil tem 42 dias corridos.</td>
-          </tr>
-          <tr>
-            <td><strong>60</strong></td>
-            <td>Sexta-feira, 05/03/2027</td>
-            <td>Segunda-feira, 29/03/2027</td>
-            <td>05–29/01: 19; 01–26/02: 20; 01–26/03: 20; 29/03: 1. Total: 60. O intervalo até o resultado útil tem 84 dias corridos.</td>
-          </tr>
-          <tr>
-            <td><strong>90</strong></td>
-            <td>Domingo, 04/04/2027</td>
-            <td>Segunda-feira, 10/05/2027</td>
-            <td>05–29/01: 19; fevereiro: 20; março: 23; abril: 22; 03–10/05: 6. Total: 90. O intervalo até o resultado útil tem 126 dias corridos.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="field-hint">A conferência útil usa faixas de datas inclusivas; por exemplo, de 05 a 29/01 contam-se apenas as segundas a sextas dentro desse período. Se você adicionar manualmente <strong>08/02/2027</strong> como data a excluir no exemplo de 30 dias úteis, essa segunda-feira deixa de contar e a data final passa de 15/02 para terça-feira, <strong>16/02/2027</strong> (exclusão hipotética, não afirmação de feriado). Para mais exemplos da operação de soma, consulte <a href="/como-somar-dias-uteis-a-uma-data/">como somar dias úteis a uma data</a>.</p>
+<h3>Trinta dias úteis sempre correspondem a seis semanas?</h3>
+<p>São seis grupos de cinco dias úteis, mas o intervalo entre a data inicial e a final depende do dia da semana em que se começa e das datas extras excluídas. No exemplo iniciado em 04/01/2027, que é segunda-feira, o 30º dia útil é 15/02/2027, 42 dias corridos depois. Datas extras podem estender ainda mais o intervalo.</p>
 
-    <h2>Como escolher entre corridos e úteis</h2>
-    <p>Use a regra indicada pela tarefa, pelo documento ou pelo calendário que você está seguindo. Para planejamento pessoal, escolha uma convenção e deixe-a explícita ao compartilhar a data. Uma mesma quantidade, como 30, produz datas finais distintas porque dias corridos incluem sábados e domingos e dias úteis não.</p>
-    <p>Confira também <a href="/dias-uteis-ou-dias-corridos-qual-a-diferenca/">a diferença entre dias úteis e dias corridos</a>. Um feriado não deixa de ser dia corrido; para a contagem de dias úteis desta ferramenta, ele só é pulado se for incluído manualmente entre as exclusões. Confirme a data e a regra aplicável em fonte oficial quando isso for relevante.</p>
-    <p>Esta comparação não determina vencimentos judiciais, administrativos, trabalhistas, fiscais, bancários ou contratuais. Essas contagens podem ter regras próprias de início e encerramento, feriados, expediente ou suspensão. Consulte a norma, o órgão ou o contrato responsável.</p>
 
-    <h2>Perguntas frequentes</h2>
-    <div class="faq-list">
-      <article class="faq-item">
-        <h3>1. A data inicial entra na contagem dos 30, 60 ou 90 dias?</h3>
-        <p>Não nesta calculadora. A data inicial é o ponto de partida, e a contagem começa no dia seguinte. Essa regra vale tanto para dias corridos quanto para dias úteis; documentos ou normas podem definir outra convenção, então confira qual se aplica ao seu caso.</p>
-      </article>
-      <article class="faq-item">
-        <h3>2. Trinta dias úteis sempre correspondem a seis semanas?</h3>
-        <p>São seis grupos de cinco dias úteis, mas o intervalo entre a data inicial e a final depende do dia da semana em que se começa e das datas extras excluídas. No exemplo iniciado em 04/01/2027, que é segunda-feira, o 30º dia útil é 15/02/2027, 42 dias corridos depois. Datas extras podem estender ainda mais o intervalo.</p>
-      </article>
-      <article class="faq-item">
-        <h3>3. A calculadora desconta automaticamente feriados nacionais ou locais?</h3>
-        <p>Não. A ferramenta não consulta calendários nacionais, estaduais ou municipais. Você pode adicionar manualmente datas que queira excluir da contagem de dias úteis; confirme antes se elas realmente se aplicam ao seu contexto. Para um prazo oficial, verifique as regras e o calendário da instituição responsável.</p>
-      </article>
-    </div>
+<h3>A calculadora desconta automaticamente feriados nacionais ou locais?</h3>
+<p>Não. A ferramenta não consulta calendários nacionais, estaduais ou municipais. Você pode adicionar manualmente datas que queira excluir da contagem de dias úteis; confirme antes se elas realmente se aplicam ao seu contexto. Para um prazo oficial, verifique as regras e o calendário da instituição responsável.</p>
 
-    <section class="cta-box">
-      <h2>Calcular uma data no modo Somar dias</h2>
-      <p>Escolha a data inicial, informe 30, 60, 90 ou use os atalhos rápidos e alterne entre dias corridos e úteis. O fragmento abre o modo correto sem colocar datas ou quantidades pessoais no endereço.</p>
-      <a class="btn-primary" href="/#somar">Calcular no modo Somar dias</a>
-      <div class="related-links">
-        <a class="btn-secondary" href="/como-contar-dias-uteis-entre-duas-datas/">Contar dias úteis entre duas datas →</a>
-        <a class="btn-secondary" href="/como-somar-dias-uteis-a-uma-data/">Somar dias úteis a uma data →</a>
-        <a class="btn-secondary" href="/dias-uteis-ou-dias-corridos-qual-a-diferenca/">Dias úteis ou dias corridos →</a>
-      </div>
-    </section>
-  </main>
 
-  <footer>
-    <section class="kc-more no-print" aria-label="Mais ferramentas do dia a dia">
-      <h2 class="kc-more__title">Mais ferramentas do dia a dia</h2>
-      <p class="kc-more__lead">Talvez estas também ajudem:</p>
-      <nav class="kc-more__links" aria-label="Ferramentas relacionadas">
-        <a href="https://curriculo.191-252-92-53.sslip.io/">Criador de Currículo ATS</a>
-        <a href="https://recibo.191-252-92-53.sslip.io/">Recibo Claro</a>
-        <a class="kc-more__all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a>
-      </nav>
-    </section>
-    <div class="footer__inner">
-      <span>Prazo Claro — Contagem 100% no navegador</span>
-      <nav class="footer__links" aria-label="Navegação">
-        <a href="/">Calculadora</a>
-        <a href="/como-contar-dias-uteis-entre-duas-datas/">Contar intervalo</a>
-        <a href="/como-somar-dias-uteis-a-uma-data/">Somar dias úteis</a>
-        <a href="/dias-uteis-ou-dias-corridos-qual-a-diferenca/">Úteis vs. corridos</a>
-      </nav>
-    </div>
-  </footer>
-  <script src="/app.js"></script>
+<section class="cta">
+<h2 id="calcular-uma-data-no-modo-somar-dias">Calcular uma data no modo Somar dias</h2>
+<p>Escolha a data inicial, informe 30, 60, 90 ou use os atalhos rápidos e alterne entre dias corridos e úteis. O fragmento abre o modo correto sem colocar datas ou quantidades pessoais no endereço.</p>
+<div class="go"><ct-button href="/#somar" icon-end="arrow-right" raised="">Calcular no modo Somar dias</ct-button></div>
+<div class="links">
+<a href="/como-contar-dias-uteis-entre-duas-datas/">Contar dias úteis entre duas datas</a>
+<a href="/como-somar-dias-uteis-a-uma-data/">Somar dias úteis a uma data</a>
+<a href="/dias-uteis-ou-dias-corridos-qual-a-diferenca/">Dias úteis ou dias corridos</a>
+</div>
+</section>
+</article><aside class="toc no-print"><strong>Nesta página</strong><ol><li><a href="#regra-para-fazer-a-conta">Regra para fazer a conta</a></li><li><a href="#exemplos-auditaveis-a-partir-de-04-01-2027">Exemplos auditáveis a partir de 04/01/2027</a></li><li><a href="#como-escolher-entre-corridos-e-uteis">Como escolher entre corridos e úteis</a></li><li><a href="#perguntas-frequentes">Perguntas frequentes</a></li></ol><ct-button href="/" variant="soft" size="sm">Abrir a calculadora</ct-button></aside></div>
+</main>
+<footer class="bottom no-print"><div class="wrap"><section aria-label="Mais ferramentas do dia a dia"><h2>Mais ferramentas do dia a dia</h2><nav class="more" aria-label="Ferramentas relacionadas"><a href="https://curriculo.191-252-92-53.sslip.io/"><span class="mark" data-kit="curriculo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 3h9l4 4v14H6zM10 11h5M10 15h5"/></svg></span>Criador de Currículo ATS</a><a href="https://recibo.191-252-92-53.sslip.io/"><span class="mark" data-kit="recibo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 3v18l2.500-1.800L10 21l2-1.800L14 21l2.500-1.800L19 21V3zM9 8h6M9 12.500h6"/></svg></span>Recibo Claro</a><a class="all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a></nav></section><div class="fine"><span>Prazo Claro — Contagem 100% no navegador</span><nav aria-label="Links úteis"><a href="/">Calculadora</a><a href="/como-contar-dias-uteis-entre-duas-datas/">Contar intervalo</a><a href="/como-somar-dias-uteis-a-uma-data/">Somar dias úteis</a><a href="/dias-uteis-ou-dias-corridos-qual-a-diferenca/">Úteis vs. corridos</a></nav></div></div></footer>
 </body>
 </html>

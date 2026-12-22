@@ -54,31 +54,12 @@
     return dow === 0 || dow === 6;
   }
 
-  function setError(inputEl, errEl, msg) {
-    if (!errEl) return;
-    if (msg) {
-      if (inputEl) inputEl.setAttribute('aria-invalid', 'true');
-      errEl.textContent = msg;
-    } else {
-      if (inputEl) inputEl.removeAttribute('aria-invalid');
-      errEl.textContent = '';
-    }
-  }
+  function setError(inputEl, errEl, msg) { Kit.error(inputEl, msg); }
 
-  // Tema claro/escuro apenas em memória (sem localStorage)
-  var themeBtn = document.getElementById('theme-toggle');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      var cur = document.documentElement.getAttribute('data-ct-theme') === 'dark' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-ct-theme', cur === 'dark' ? 'light' : 'dark');
-    });
-  }
-
-  var tabSomar = document.getElementById('tab-somar');
-  var tabContar = document.getElementById('tab-contar');
+  var modo = document.getElementById('modo');
   var panelSomar = document.getElementById('panel-somar');
   var panelContar = document.getElementById('panel-contar');
-  if (!tabSomar || !tabContar || !panelSomar || !panelContar) return;
+  if (!modo || !panelSomar || !panelContar) return;
 
   // Lista compartilhada de datas extras a excluir (apenas em memória)
   var excludedOrds = [];
@@ -88,34 +69,28 @@
   }
 
   function renderExcluded() {
-    var countSm = document.getElementById('excl-count-sm');
-    var countCt = document.getElementById('excl-count-ct');
-    if (countSm) countSm.textContent = String(excludedOrds.length);
-    if (countCt) countCt.textContent = String(excludedOrds.length);
+    var n = excludedOrds.length;
+    ['sm', 'ct'].forEach(function (k) {
+      document.getElementById('excl-details-' + k).setAttribute('description', n === 0 ? 'Nenhuma data extra' : n === 1 ? '1 data extra' : n + ' datas extras');
+    });
 
     ['excl-list-sm', 'excl-list-ct'].forEach(function (listId) {
       var ul = document.getElementById(listId);
       if (!ul) return;
       ul.innerHTML = '';
       excludedOrds.forEach(function (ord) {
-        var li = document.createElement('li');
-        li.className = 'excl-chip';
-        var span = document.createElement('span');
-        span.textContent = formatPtDate(ord);
-        var rm = document.createElement('button');
-        rm.type = 'button';
-        rm.className = 'excl-chip__rm';
-        rm.setAttribute('aria-label', 'Remover data ' + formatPtDate(ord));
-        rm.textContent = '×';
-        rm.addEventListener('click', function () {
+        var chip = document.createElement('ct-chip');
+        chip.setAttribute('removable', '');
+        chip.setAttribute('tone', 'accent');
+        chip.setAttribute('remove-label', 'Remover data ' + formatPtDate(ord));
+        chip.textContent = formatPtDate(ord);
+        chip.addEventListener('ct-remove', function (e) {
+          e.preventDefault();
           excludedOrds = excludedOrds.filter(function (x) { return x !== ord; });
           renderExcluded();
-          calcSomar();
-          calcContar();
+          recalc();
         });
-        li.appendChild(span);
-        li.appendChild(rm);
-        ul.appendChild(li);
+        ul.appendChild(chip);
       });
     });
   }
@@ -136,14 +111,15 @@
       setError(inp, err, 'Limite de 50 datas extras atingido.');
       return;
     }
-    setError(inp, err, '');
+    inp.removeAttribute('error');
     excludedOrds.push(ord);
     excludedOrds.sort(function (a, b) { return a - b; });
     inp.value = '';
     renderExcluded();
-    calcSomar();
-    calcContar();
+    recalc();
   }
+
+  function recalc() { if (modo.value === 'contar') { calcSomar(); calcContar(); } else { calcContar(); calcSomar(); } }
 
   document.getElementById('excl-add-sm').addEventListener('click', function () {
     addExcludedFrom('excl-input-sm', 'err-excl-sm');
@@ -155,21 +131,18 @@
   // Abas
   function activateTab(mode) {
     var isSomar = mode !== 'contar';
-    tabSomar.setAttribute('aria-selected', isSomar ? 'true' : 'false');
-    tabContar.setAttribute('aria-selected', isSomar ? 'false' : 'true');
-    panelSomar.classList.toggle('hidden', !isSomar);
-    panelContar.classList.toggle('hidden', isSomar);
+    if (modo.value !== (isSomar ? 'somar' : 'contar')) modo.value = isSomar ? 'somar' : 'contar';
+    panelSomar.hidden = !isSomar;
+    panelContar.hidden = isSomar;
     if (isSomar) calcSomar(); else calcContar();
   }
 
-  tabSomar.addEventListener('click', function () { activateTab('somar'); });
-  tabContar.addEventListener('click', function () { activateTab('contar'); });
+  modo.addEventListener('change', function () { activateTab(modo.value); });
 
   // MODO A — Somar ou subtrair dias
   var smInicio = document.getElementById('sm-inicio');
   var smDias = document.getElementById('sm-dias');
-  var btnUteis = document.getElementById('btn-uteis');
-  var btnCorridos = document.getElementById('btn-corridos');
+  var segTipo = document.getElementById('sm-tipo');
   var smBadge = document.getElementById('sm-badge');
   var smData = document.getElementById('sm-data');
   var smWeekday = document.getElementById('sm-weekday');
@@ -178,24 +151,22 @@
 
   function setSmTipo(tipo) {
     smTipo = tipo === 'corridos' ? 'corridos' : 'uteis';
-    btnUteis.setAttribute('aria-pressed', smTipo === 'uteis' ? 'true' : 'false');
-    btnCorridos.setAttribute('aria-pressed', smTipo === 'corridos' ? 'true' : 'false');
+    if (segTipo.value !== smTipo) segTipo.value = smTipo;
     calcSomar();
   }
 
-  btnUteis.addEventListener('click', function () { setSmTipo('uteis'); });
-  btnCorridos.addEventListener('click', function () { setSmTipo('corridos'); });
+  segTipo.addEventListener('change', function () { setSmTipo(segTipo.value); });
 
   function isDemoSm() {
     return smInicio.value === DEMO_SM.inicio &&
-      smDias.value.trim() === DEMO_SM.dias &&
+      smDias.value.trim().replace('−', '-') === DEMO_SM.dias &&
       smTipo === DEMO_SM.tipo &&
       excludedOrds.length === 0;
   }
 
   function calcSomar() {
     var startOrd = parseIsoDate(smInicio.value);
-    var rawDays = smDias.value.trim();
+    var rawDays = smDias.value.trim().replace('−', '-');
     var valid = true;
 
     if (startOrd === null) {
@@ -205,7 +176,7 @@
       setError(smInicio, document.getElementById('err-sm-inicio'), '');
     }
 
-    var n = /^-?\d+$/.test(rawDays) ? parseInt(rawDays, 10) : NaN;
+    var n = /^[+-]?\d+$/.test(rawDays) ? parseInt(rawDays, 10) : NaN;
     if (isNaN(n) || n < -MAX_DAYS || n > MAX_DAYS) {
       setError(smDias, document.getElementById('err-sm-dias'), 'Informe um número inteiro entre −36.500 e 36.500.');
       valid = false;
@@ -217,6 +188,7 @@
       smBadge.textContent = 'Corrija os campos indicados';
       smData.textContent = '—';
       smWeekday.textContent = '';
+      if (!panelSomar.hidden) Kit.show(null);
       smSummary.textContent = 'Revise os campos destacados para calcular a data.';
       return;
     }
@@ -233,6 +205,7 @@
         smBadge.textContent = 'Fora do intervalo permitido';
         smData.textContent = '—';
         smWeekday.textContent = '';
+        if (!panelSomar.hidden) Kit.show(null);
         smSummary.textContent = 'Reduza a quantidade de dias para permanecer entre 01/01/1900 e 31/12/2100.';
         return;
       }
@@ -249,6 +222,7 @@
       }
     }
 
+    if (!panelSomar.hidden) Kit.show({ mode: 'somar', from: startOrd, to: cur, uteis: smTipo === 'uteis', excl: excludedOrds.slice() });
     smBadge.textContent = isDemoSm() ? 'Exemplo ilustrativo — altere os campos' : 'Cálculo personalizado';
     smData.textContent = formatPtDate(cur);
     smWeekday.textContent = weekdayOf(cur);
@@ -270,6 +244,7 @@
   }
 
   smInicio.addEventListener('input', calcSomar);
+  smInicio.addEventListener('change', calcSomar);
   smDias.addEventListener('input', calcSomar);
 
   Array.prototype.forEach.call(document.querySelectorAll('.preset-btn[data-days]'), function (btn) {
@@ -341,6 +316,7 @@
       ctBadge.textContent = 'Corrija os campos indicados';
       ctUteis.textContent = '—';
       ctCorridos.textContent = '—';
+      if (!panelContar.hidden) Kit.show(null);
       ctSummary.textContent = 'Revise as datas destacadas para contar o intervalo.';
       return;
     }
@@ -358,6 +334,7 @@
       }
     }
 
+    if (!panelContar.hidden) Kit.show({ mode: 'contar', from: startOrd, to: endOrd, uteis: true, excl: excludedOrds.slice() });
     ctBadge.textContent = isDemoCt() ? 'Exemplo ilustrativo — altere os campos' : 'Contagem personalizada';
     ctUteis.textContent = String(uteis);
     ctCorridos.textContent = String(corridos);
@@ -367,7 +344,9 @@
   }
 
   ctInicio.addEventListener('input', calcContar);
+  ctInicio.addEventListener('change', calcContar);
   ctFim.addEventListener('input', calcContar);
+  ctFim.addEventListener('change', calcContar);
 
   document.getElementById('ct-restore').addEventListener('click', function () {
     ctInicio.value = DEMO_CT.inicio;
