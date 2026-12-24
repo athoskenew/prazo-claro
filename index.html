@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Prazo Claro — Calculadora de Dias Úteis e Datas</title>
-  <meta name="description" content="Some dias úteis ou corridos e conte o intervalo entre duas datas com regra visível, sem cadastro e sem enviar as datas digitadas.">
+  <title>Calculadora de Dias Úteis e Corridos | Prazo Claro</title>
+  <meta name="description" content="Some dias úteis ou corridos e conte dias entre datas; início excluído, fim incluído. Sem feriados automáticos; você pode adicionar datas.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Prazo Claro — Calculadora de Dias Úteis e Datas">
-  <meta property="og:description" content="Some dias úteis ou corridos e conte o intervalo entre duas datas com regra visível, direto no navegador.">
+  <meta property="og:title" content="Calculadora de Dias Úteis e Corridos | Prazo Claro">
+  <meta property="og:description" content="Some dias úteis ou corridos e conte dias entre datas; início excluído, fim incluído. Sem feriados automáticos; você pode adicionar datas.">
   <meta property="og:url" content="https://ferramentasonline.site/prazo/">
   <link rel="canonical" href="https://ferramentasonline.site/prazo/">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
@@ -19,7 +19,7 @@
   <script>(function(){var d=document.documentElement,m;try{m=localStorage.getItem('ct-theme')||localStorage.getItem('porcento-theme')||localStorage.getItem('recibo-theme')}catch(e){}if(m!=='light'&&m!=='dark'){m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.ctThemeMode='auto'}else d.dataset.ctThemeMode=m;d.dataset.ctTheme=m})()</script>
   <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
   <link rel="stylesheet" href="/kit.css?v=2.0.0">
-  <link rel="stylesheet" href="/prazo/app.css?v=2.0.0">
+  <link rel="stylesheet" href="/prazo/app.css?v=2.0.1">
   <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
   <script src="/kit.js?v=2.0.0" defer></script>
   <script src="/prazo/visual.js?v=2.0.0" defer></script>
@@ -44,6 +44,38 @@
   <meta property="og:image:alt" content="Prazo Claro — ferramenta online gratuita em ferramentasonline.site/prazo/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ferramentasonline.site/prazo/og-cover.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como a ferramenta conta os dias entre duas datas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No modo de intervalo, a data inicial é excluída e a final é incluída. Dias corridos são a diferença entre as datas; dias úteis contam segunda a sexta-feira, descontando também as datas extras que você informou. No modo de somar, a data inicial também não entra na quantidade somada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A calculadora já desconta feriados nacionais, estaduais ou municipais?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Ela pula fins de semana na contagem de dias úteis e permite adicionar manualmente até 50 datas extras. Não consulta calendário de feriados; confirme e inclua as datas relevantes para a sua contagem."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O resultado informa um vencimento legal ou contratual?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. É uma contagem aritmética de calendário, não uma interpretação de prazo judicial, administrativo, fiscal, trabalhista ou contratual. Essas regras podem ter convenções próprias; confirme a regra oficial aplicável ao seu caso."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -119,6 +151,14 @@
 </div>
 <p class="foot-note"><strong>Aviso:</strong> Esta ferramenta faz contagem aritmética de calendário e <strong>não determina vencimento legal</strong> (prazos judiciais, administrativos, trabalhistas, fiscais, bancários ou contratuais podem ter regras próprias). <strong>Privacidade:</strong> as datas informadas são calculadas nesta página e não são salvas no aparelho nem enviadas pelo aplicativo; atualizar ou fechar a aba limpa tudo.</p>
 <section class="sec no-print" id="guias" aria-labelledby="guias-t"><h2 id="guias-t">Guias práticos de contagem</h2><div class="guides"><a href="/prazo/como-contar-dias-uteis-entre-duas-datas/"><strong>Como contar dias úteis entre duas datas</strong><span>Entenda a convenção (início, fim] e veja exemplos com fins de semana e exclusões.</span></a><a href="/prazo/como-somar-dias-uteis-a-uma-data/"><strong>Como somar dias úteis a uma data</strong><span>Passo a passo para avançar ou retroceder dias úteis pulando fins de semana.</span></a><a href="/prazo/dias-uteis-ou-dias-corridos-qual-a-diferenca/"><strong>Dias úteis ou dias corridos: qual é a diferença?</strong><span>Compare datas em exemplos práticos e saiba quando conferir regras oficiais.</span></a><a href="/prazo/como-calcular-30-60-ou-90-dias/"><strong>Como calcular 30, 60 ou 90 dias corridos ou úteis</strong><span>Compare resultados em datas fixas e veja como tratar feriados manualmente.</span></a></div></section>
+<section class="sec kc-faq no-print" id="faq" aria-labelledby="faq-t">
+  <h2 id="faq-t">Perguntas frequentes sobre contagem de dias</h2>
+  <div class="kc-faq-list">
+    <details><summary>Como a ferramenta conta os dias entre duas datas?</summary><p>No modo de intervalo, a data inicial é excluída e a final é incluída. Dias corridos são a diferença entre as datas; dias úteis contam segunda a sexta-feira, descontando também as datas extras que você informou. No modo de somar, a data inicial também não entra na quantidade somada.</p></details>
+    <details><summary>A calculadora já desconta feriados nacionais, estaduais ou municipais?</summary><p>Não. Ela pula fins de semana na contagem de dias úteis e permite adicionar manualmente até 50 datas extras. Não consulta calendário de feriados; confirme e inclua as datas relevantes para a sua contagem.</p></details>
+    <details><summary>O resultado informa um vencimento legal ou contratual?</summary><p>Não. É uma contagem aritmética de calendário, não uma interpretação de prazo judicial, administrativo, fiscal, trabalhista ou contratual. Essas regras podem ter convenções próprias; confirme a regra oficial aplicável ao seu caso.</p></details>
+  </div>
+</section>
 </main>
 <footer class="bottom no-print"><div class="wrap"><section aria-label="Mais ferramentas do dia a dia"><h2>Mais ferramentas do dia a dia</h2><nav class="more" aria-label="Ferramentas relacionadas"><a href="https://ferramentasonline.site/curriculo/"><span class="mark" data-kit="curriculo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 3h9l4 4v14H6zM10 11h5M10 15h5"/></svg></span>Criador de Currículo ATS</a><a href="https://ferramentasonline.site/recibo/"><span class="mark" data-kit="recibo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 3v18l2.500-1.800L10 21l2-1.800L14 21l2.500-1.800L19 21V3zM9 8h6M9 12.500h6"/></svg></span>Recibo Claro</a><a class="all" href="https://ferramentasonline.site/">Ver todas as ferramentas</a></nav></section><div class="fine"><span>Prazo Claro — Contagem 100% no navegador</span></div></div></footer>
 </body>
